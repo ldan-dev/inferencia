@@ -4,7 +4,7 @@
 <br />
 <div align="center">
   <a href="">
-    <img src="https://www.uma.es/media/fotos/image_37596.png" alt="Logo UG" width="250" >
+    <img src="logo_ug.png" alt="Logo UG" width="250" >
   </a>
 
   <h3 align="center">Inferencia y modelado probabilístico</h3>
