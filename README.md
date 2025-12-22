@@ -1,1 +1,52 @@
-# inferencia
+# Inferencia
+
+<!-- https://github.com/ldan-dev/inferencia -->
+
+<br />
+
+::: {align="center"}
+<a href=""> <img src="https://www.uma.es/media/fotos/image_37596.png" alt="Logo UG" width="250"/> </a>
+
+<h3 align="center">
+
+Inferencia y modelado probabilístico
+
+</h3>
+
+<p align="center">
+
+Licenciatura en Ingeniería de Datos e Inteligencia Artificial (IS75LI0801) <br /> Universidad de Guanajuato - Campus Irapuato-Salamanca
+
+</p>
+:::
+
+## \## Index
+
+-   
+
+-   
+
+## \# Concepts
+
+# Resources
+
+-   [text](link)
+-   [text](link)
+
+# contact
+
+-   [Email 1](mailto:ld.avinaneri@ugto.mx)
+-   [Email 2](mailto:daniel.avina.neri@gmail.com)
+-   [Github](https://github.com/ldan-dev)
+
+# Use of the repository
+
+This repository is for educational purposes only. Feel free to use and modify the code, but please give appropriate credit to the original author.
+
+# Clone the repository
+
+To clone this repository, use the following command:
+
+``` bash
+git clone https://github.com/ldan-dev/inferencia.git
+```

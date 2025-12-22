@@ -29,6 +29,7 @@ outliers %>%
   geom_histogram(bins = 11) +
   labs(title = "Outliers in Sepal Width")
 
+
 # ----- PLOTTING USING VISUALIZATION GRAMMAR ----
 # 1. DATA
 # 2. AESTHETICS: variables to be plotted aes(x=, y=, color=, fill=)
@@ -60,7 +61,6 @@ p
 # 6. COORDINATES:
 p <- p +
   coord_equal()
-
 p
 
 # 7. THEMES:
@@ -92,3 +92,4 @@ p
 
 # save plot
 ggsave("sepallength_sepalwidth_iris.png", plot = p, width = 8, height = 6)
+
