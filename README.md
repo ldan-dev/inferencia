@@ -5,7 +5,7 @@
 <br />
 
 ::: {align="center"}
-<img src="https://www.uma.es/media/fotos/image_37596.png" alt="Logo UG" width="250"/>
+<img src="logo_ug.png" alt="Logo UG" width="250"/>
 
 <h3 align="center">
 
