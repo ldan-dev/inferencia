@@ -201,8 +201,16 @@ knitr::opts_chunk$set(echo = TRUE)
 <p>A function that takes a dataset and outputs a number.</p>
 <p><span class="math inline">\(h(x): X \to \mathbb{R}\)</span></p>
 <p>For instance:</p>
-<p>The sample mean: <span class="math display">\[T = h(X) = \frac{1}{n} \sum_{i=1}^{n} X_i\]</span></p>
-<p>The sample variance: <span class="math display">\[T(X_1, X_2, \ldots, X_n) = \frac{1}{n} \sum_{i=1}^{n} (X_i - \bar{X})^2\]</span></p>
+<ul>
+<li><p>The sample mean: <span class="math display">\[T = h(X) = \sum_{i=1}^{n} \frac{X_i}{n} \]</span></p></li>
+<li><p>The sample variance: <span class="math display">\[T = h(X) = \sum_{i=1}^{n} \frac{(X_i - \bar{X})^2}{n-1} \]</span></p></li>
+</ul>
+<p>A function of a random variable is also a random variable</p>
+<p><span class="math display">\[
+Y = g(X)
+\]</span></p>
+<p>Since an Statistic (T) is a function of data, <strong>an statistic is a random variable</strong></p>
+<p>Probability distributions of statistics can tell us what values are likely or unlikely to observe</p>
 </section>
 
 </main>

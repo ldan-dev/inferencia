@@ -95,6 +95,16 @@ $h(x): X \to \mathbb{R}$
 
 For instance:
 
-The sample mean: $$T = h(X) = \frac{1}{n} \sum_{i=1}^{n} X_i$$ 
+-   The sample mean: $$T = h(X) = \sum_{i=1}^{n} \frac{X_i}{n} $$
 
-The sample variance: $$T(X_1, X_2, \ldots, X_n) = \frac{1}{n} \sum_{i=1}^{n} (X_i - \bar{X})^2$$
+-   The sample variance: $$T = h(X) = \sum_{i=1}^{n} \frac{(X_i - \bar{X})^2}{n-1} $$
+
+A function of a random variable is also a random variable
+
+$$
+Y = g(X)
+$$
+
+Since an Statistic (T) is a function of data, **an statistic is a random variable**
+
+Probability distributions of statistics can tell us what values are likely or unlikely to observe
