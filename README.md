@@ -1,4 +1,4 @@
-# Inferencia
+# Inferencia y modelado probabilístico
 <!-- https://github.com/ldan-dev/inferencia -->
 
 <br />

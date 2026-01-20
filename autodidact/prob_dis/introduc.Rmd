@@ -1,0 +1,68 @@
+---
+title: "IntroProbDis"
+author: "Leonardo Daniel Aviña Neri"
+output: pdf_document
+date: "2026-01-20"
+---
+
+<!-- ````{=html} -->
+
+````{=html}
+<!-- ```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+``` -->
+````
+
+<!-- ```` -->
+
+# RANDOMNESS
+
+The presence of uncertainly or the abscence of predictability
+
+-   **problem**: How do we distinct between randomness and true patterns?
+
+-   **solution:** Modelthe structure of the randomness
+
+# RANDOM VARIABLE (x)
+
+A function that takes elements in a sample space and outputs a number. Random variables are mathematical objects that convey randomness.
+
+Examples:\
+- The number of heads in 10 coin flips\
+- The number of customers arriving at a store in an hour\
+- The amount of rainfall in a day
+
+types:
+
+-   **Discrete**: (aka categorical or integers)
+
+-   **Continuous**: (real numbers)
+
+## Conventions
+
+### X (capital)
+
+($X$) Random variable as capital letter means we haven't observed it yet
+
+### x (lowercase)
+
+($x$) Random variable as lowercase means we have an observed value. Not random anymore!
+
+------------------------------------------------------------------------
+
+We want a function:
+
+$$f(x): \mathbb{R} \to \mathbb{R}$$
+
+-   The output number will describe how likely we are to observe the input number.
+
+-    If it's higher, it's more likely to observe it.
+
+-   If it's zero, it's impossible to observe it.
+
+All random variables have such a function: the "probability distribution":
+
+| PROBABILITY MASS FUNCTION (PMF) | PROBABILITY DENSITY FUNCTION (PDF) |
+|---------------------------------|------------------------------------|
+| Discrete random variables       | Continuous random variables        |
+|                                 |                                    |
