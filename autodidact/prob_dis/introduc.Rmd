@@ -50,19 +50,51 @@ types:
 
 ------------------------------------------------------------------------
 
+# PROBABILITY DISTRIBUTION
+
 We want a function:
 
 $$f(x): \mathbb{R} \to \mathbb{R}$$
 
 -   The output number will describe how likely we are to observe the input number.
 
--    If it's higher, it's more likely to observe it.
+-   If it's higher, it's more likely to observe it.
 
 -   If it's zero, it's impossible to observe it.
 
 All random variables have such a function: the "probability distribution":
 
 | PROBABILITY MASS FUNCTION (PMF) | PROBABILITY DENSITY FUNCTION (PDF) |
-|---------------------------------|------------------------------------|
-| Discrete random variables       | Continuous random variables        |
-|                                 |                                    |
+|--------------------------------|----------------------------------------|
+| Discrete random variables | Continuous random variables |
+| Probabilities from: | Probabilities from: |
+| $f(X = x)$: point values | $f(X = x)$: Not a probability, it's a probability density! |
+| $f( x_1 \leq X \leq x_2)$: intervals of values | $f( x_1 \leq X \leq x_2)$: intervals of values |
+
+Probability distribution tell us about the structure in the randomness
+
+With many observations, the relative frequency of the values will be predictable, thanks to the probability distribution.
+
+## CUMULATIVE DISTRIBUTION FUNCTION (CDF)
+
+$F(x): \mathbb{R} \to P(X \leq x)$
+
+The probability that a random variable will be less than or equal to some value
+
+\$\$Like a convention, we use capital F for CDF (because it's the integral (area under the curve) of the PDF)
+
+The PDF and CDF convey the same information, but in different ways.
+
+# STATISTIC (T)
+
+<!-- It takes a dataset -->
+
+A function that takes a dataset and outputs a number.
+
+$h(x): X \to \mathbb{R}$
+
+For instance:
+
+The sample mean: $$T = h(X) = \frac{1}{n} \sum_{i=1}^{n} X_i$$ 
+
+The sample variance: $$T(X_1, X_2, \ldots, X_n) = \frac{1}{n} \sum_{i=1}^{n} (X_i - \bar{X})^2$$

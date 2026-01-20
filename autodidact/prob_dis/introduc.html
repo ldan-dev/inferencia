@@ -142,6 +142,11 @@ knitr::opts_chunk$set(echo = TRUE)
 <h3 class="anchored" data-anchor-id="x-lowercase">x (lowercase)</h3>
 <p>(<span class="math inline">\(x\)</span>) Random variable as lowercase means we have an observed value. Not random anymore!</p>
 <hr>
+</section>
+</section>
+</section>
+<section id="probability-distribution" class="level1">
+<h1>PROBABILITY DISTRIBUTION</h1>
 <p>We want a function:</p>
 <p><span class="math display">\[f(x): \mathbb{R} \to \mathbb{R}\]</span></p>
 <ul>
@@ -151,6 +156,10 @@ knitr::opts_chunk$set(echo = TRUE)
 </ul>
 <p>All random variables have such a function: the “probability distribution”:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 55%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>PROBABILITY MASS FUNCTION (PMF)</th>
@@ -163,13 +172,37 @@ knitr::opts_chunk$set(echo = TRUE)
 <td>Continuous random variables</td>
 </tr>
 <tr class="even">
-<td></td>
-<td></td>
+<td>Probabilities from:</td>
+<td>Probabilities from:</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(f(X = x)\)</span>: point values</td>
+<td><span class="math inline">\(f(X = x)\)</span>: Not a probability, it’s a probability density!</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(f( x_1 \leq X \leq x_2)\)</span>: intervals of values</td>
+<td><span class="math inline">\(f( x_1 \leq X \leq x_2)\)</span>: intervals of values</td>
 </tr>
 </tbody>
 </table>
+<p>Probability distribution tell us about the structure in the randomness</p>
+<p>With many observations, the relative frequency of the values will be predictable, thanks to the probability distribution.</p>
+<section id="cumulative-distribution-function-cdf" class="level2">
+<h2 class="anchored" data-anchor-id="cumulative-distribution-function-cdf">CUMULATIVE DISTRIBUTION FUNCTION (CDF)</h2>
+<p><span class="math inline">\(F(x): \mathbb{R} \to P(X \leq x)\)</span></p>
+<p>The probability that a random variable will be less than or equal to some value</p>
+<p>$$Like a convention, we use capital F for CDF (because it’s the integral (area under the curve) of the PDF)</p>
+<p>The PDF and CDF convey the same information, but in different ways.</p>
 </section>
 </section>
+<section id="statistic-t" class="level1">
+<h1>STATISTIC (T)</h1>
+<!-- It takes a dataset -->
+<p>A function that takes a dataset and outputs a number.</p>
+<p><span class="math inline">\(h(x): X \to \mathbb{R}\)</span></p>
+<p>For instance:</p>
+<p>The sample mean: <span class="math display">\[T = h(X) = \frac{1}{n} \sum_{i=1}^{n} X_i\]</span></p>
+<p>The sample variance: <span class="math display">\[T(X_1, X_2, \ldots, X_n) = \frac{1}{n} \sum_{i=1}^{n} (X_i - \bar{X})^2\]</span></p>
 </section>
 
 </main>
