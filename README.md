@@ -4,7 +4,7 @@
 <br />
 <div align="center">
   <a href="">
-    <img src="logo_ug.png" alt="Logo UG" width="250" >
+    <img src="https://github.com/ldan-dev/assets/blob/main/logo_ug.png?raw=true" alt="Logo UG" width="250" >
   </a>
 
   <h3 align="center">Inferencia y modelado probabilístico</h3>
@@ -19,9 +19,11 @@
 
 
 ## Index
-- 
-- 
-- 
+- [Concepts](#concepts)
+- [Resources](#resources)
+- [Clone the repository](#clone-the-repository)
+- [Contact](#contact)
+- [Use of the repository](#use-of-the-repository)
 
 # Concepts
 - 
@@ -37,11 +39,11 @@
 - [Email 2](mailto:daniel.avina.neri@gmail.com)
 - [Github](https://github.com/ldan-dev)
 
-# Use of the repository
-This repository is for educational purposes only. Feel free to use and modify the code, but please give appropriate credit to the original author.
-
 # Clone the repository
 To clone this repository, use the following command:
 ```bash
 git clone https://github.com/ldan-dev/inferencia.git
 ```
+
+# Use of the repository
+This repository is for educational purposes only. Feel free to use and modify the code, but please give appropriate credit to the original author.
