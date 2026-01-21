@@ -260,8 +260,8 @@ X-squared = 75, df = 5, p-value = 9.303e-15</code></pre>
 <section id="el-cálculo-del-estadístico-paso-a-paso" class="level3">
 <h3 class="anchored" data-anchor-id="el-cálculo-del-estadístico-paso-a-paso">1. El cálculo del Estadístico (Paso a Paso)</h3>
 <ul>
-<li><p>Hipótesis Nula (H0​): “El dado es honesto (todas las caras tienen la misma probabilidad)”.</p></li>
-<li><p>Hipótesis Alternativa (H1​): “El dado está cargado (no se ajusta a la teoría)”.</p></li>
+<li><p>Hipótesis Nula (<span class="math inline">\(H_0\)</span>​): “El dado es honesto (todas las caras tienen la misma probabilidad)”.</p></li>
+<li><p>Hipótesis Alternativa (<span class="math inline">\(H_1​\)</span>): “El dado está cargado (no se ajusta a la teoría)”.</p></li>
 </ul>
 <p><strong>Datos:</strong></p>
 <ul>
@@ -271,13 +271,21 @@ X-squared = 75, df = 5, p-value = 9.303e-15</code></pre>
 </ul>
 <p><strong>La Tabla Maestra:</strong> La fórmula es . Vamos a resolver esa fracción para cada cara y luego sumar todo.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Cara</th>
-<th>Observado ()</th>
-<th>Esperado ()</th>
-<th>Resta ()</th>
-<th>Cuadrado</th>
+<th>Observado (<span class="math inline">\(O_i\)</span>)</th>
+<th>Esperado (<span class="math inline">\(E_i\)</span>)</th>
+<th>Resta <span class="math inline">\(O_i - E_i\)</span></th>
+<th>Cuadrado <span class="math inline">\((O_i - E_i)^2\)</span></th>
 <th>División</th>
 </tr>
 </thead>

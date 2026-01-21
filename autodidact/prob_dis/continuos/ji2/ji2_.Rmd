@@ -113,9 +113,9 @@ print(test_bondad)
 
 ### 1. El cálculo del Estadístico  (Paso a Paso)
 
-* Hipótesis Nula (H0​): "El dado es honesto (todas las caras tienen la misma probabilidad)".
+* Hipótesis Nula ($H_0$): "El dado es honesto (todas las caras tienen la misma probabilidad)".
 
-* Hipótesis Alternativa (H1​): "El dado está cargado (no se ajusta a la teoría)".
+* Hipótesis Alternativa ($H_1$): "El dado está cargado (no se ajusta a la teoría)".
 
 **Datos:**
 
@@ -126,7 +126,7 @@ print(test_bondad)
 **La Tabla Maestra:**
 La fórmula es . Vamos a resolver esa fracción para cada cara y luego sumar todo.
 
-| Cara | Observado () | Esperado () | Resta () | Cuadrado  | División  |
+| Cara | Observado ($O_i$) | Esperado ($E_i$) | Resta $O_i - E_i$ | Cuadrado $(O_i - E_i)^2$  | División  |
 | --- | --- | --- | --- | --- | --- |
 | **1** | 5 | 10 | -5 | 25 | **2.5** |
 | **2** | 5 | 10 | -5 | 25 | **2.5** |

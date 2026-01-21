@@ -1,0 +1,78 @@
+---
+title: "Guía Maestra: Prueba de Ji-Cuadrada (Chi-cuadrada)"
+author: "Leonardo Daniel Aviña Neri"
+date: "01-21-26"
+output: 
+  pdf_document:
+    toc: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+```
+
+# Introducción
+
+## Fundamento teorico
+
+La prueba se basa en el teorema del limite central, cuando el tamaño de la muestra es grande, la discrepancia estandariza tiende a una distribución normal estándar (Z).
+
+$$
+Z_i = \frac{(O_i - E_i)^2}{\sqrt{E_i}} \approx N(0,1)
+$$
+
+## Definición
+
+
+pasos:
+1. Plantear $H_0$ y $H_1$  
+2. calcular frecuencias esperadas $E_i$  
+3. calcular estadistico $\chi^2$  
+4. determinar los grados de libertad k (k = n - 1 - p) y el valor critico ($\chi^2_{\alpha, k}$)  
+5. **Regla de decisión**: Si $$\chi^2_{Obs} > \chi^2_{critico}$$ se rechaza $H_0$
+
+## Ejemplo
+
+Se lanza un dado 90 veces, para determinar si esta cargado
+
+* **frecuencias observadas**:
+
+#### Paso 1
+$H_0$: no esta cargado: distribucion uniforme
+$H_1$: esta cargado: distribucion no uniforme
+
+### Paso 2
+
+* **Frecuencia esperada ($E_i$)**: Si no esta cargado, cada uno deberia aparecer 90/6 = 15 veces (1/6 por cada cara, fueron 90 lanzamientos)
+
+* **Frecuencia observada ($O_i$)**: {12, 18, 15, 14, 16, 17}
+
+### Paso 3
+
+### Paso 4
+
+### Paso 5
+
+```{r}
+```
+
+## Ejemplo 2
+
+### paso 1
+
+La distribucion de frecuencias observadas es:
+O = {24,52,56,38,18,12}
+
+* $H_0$: La distribucion sigue a poisson
+* $H_1$: La distribucion no sigue a poisson
+
+$$
+P = \frac{e^{-\lambda} \lambda^x}{x!}
+$$
+
+
+### paso 2
+
+Calcular la probabilidad de cada categoria, como es possion, primero se calcula lambda, ocupamos la media:
