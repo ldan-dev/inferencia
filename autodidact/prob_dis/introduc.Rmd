@@ -107,4 +107,67 @@ $$
 
 Since an Statistic (T) is a function of data, **an statistic is a random variable**
 
-Probability distributions of statistics can tell us what values are likely or unlikely to observe
+Probability distributions of statistics can tell us what values are likely or unlikely to observe.
+
+# SIMLULATION OF KATAN GAME
+
+Katan is a board game where players collect resources to build settlements, cities, and roads. The resources are collected based on the roll of two six-sided dice. Each number on the dice corresponds to a specific resource tile on the board.
+
+T = Number of times a sum appears in a game
+
+For simplicity, let's simulate rolling two dice 8 times and count the occurrences of each possible sum (from 2 to 12).
+
+The average number of katan is 70 dice rolls so the dataset is gonna be 70 rolls of two dice (one observation = one double dice roll).
+
+```{r}
+library(tidyverse)
+set.seed(1)  # For reproducibility
+```
+
+```{r}
+double_dice <- runif(2, min = 1, max = 6) %>% ceiling()
+```
+
+70 double dice rolls sums in an average game of katan
+
+```{r}
+katan_rolls <- map_dbl(1:70, function(i){
+    runif(2, min = 1, max = 6) %>% ceiling() %>% sum()
+})
+```
+
+```{r}
+count_8s <- sum(katan_rolls == 8)
+count_8s
+```
+
+Repeat the experiment 1000 times
+
+```{r}
+set.seed(1)
+count_8_dis <- map_dbl(1:1000, function(i){
+    katan_rolls <- map_dbl(1:70, function(i){
+        runif(2, min = 1, max = 6) %>% ceiling() %>% sum()
+    })
+    sum(katan_rolls == 8)
+})
+```
+
+Estimated probability distribution (histogram)
+
+```{r}
+tibble(count8 = count_8_dis) %>%
+    ggplot(aes(x = count8)) +
+    geom_histogram(bins = 40, color = "black", fill = "lightblue") +
+    labs(title = "Estimated Probability Distribution of Counting 8s in Katan",
+         x = "Number of 8s in 70 Rolls",
+         y = "Frequency") +
+    theme_minimal()
+```
+
+```{r}
+mean_count8 <- mean(count_8_dis)
+mean_count8
+```
+
+![](images/paste-1.png)
