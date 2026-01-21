@@ -1,0 +1,321 @@
+---
+title: "Guía Maestra: Prueba de Ji-Cuadrada (Chi-Square)"
+author: "Ingeniería de Datos e IA"
+date: "`r Sys.Date()`"
+output: 
+  pdf_document:
+    toc: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+```
+
+# 1. Definición y Fundamentos
+
+## 1.1 ¿Qué es la Ji-Cuadrada ($\chi^2$)?
+
+La prueba de **Ji-cuadrada de Pearson** es una herramienta estadística no paramétrica utilizada para evaluar la discrepancia entre datos observados (reales) y datos esperados (teóricos) bajo una hipótesis de independencia o distribución específica.
+
+La estadística se calcula como:
+
+$$ \chi^2 = \sum \frac{(O_i - E_i)^2}{E_i} $$
+
+Donde:
+
+* $O_i$: Frecuencia **Observada**.
+* $E_i$: Frecuencia **Esperada**.
+
+## 1.2 Grados de Libertad (gl o df)
+
+Representan el número de valores en el cálculo final de una estadística que son libres de variar.
+
+* **Para tablas de contingencia:** 
+* **Para bondad de ajuste:**  (donde  es el número de categorías).
+
+## 1.3 Niveles de Significancia ($\alpha$)
+
+Es el umbral de error que estamos dispuestos a aceptar (probabilidad de rechazar la hipótesis nula siendo esta verdadera).
+
+* Estándar común:  (5%).
+* **Regla de decisión:** Si , rechazamos la hipótesis nula (hay relación significativa).
+
+---
+
+# 2. Tipos de Pruebas y Aplicación
+
+## 1.4 y 1.5 Prueba de Independencia (Variables Dobles)
+
+Se utiliza cuando tenemos dos variables categóricas (ej. Sistema Operativo vs. Tipo de Fallo) y queremos saber si están relacionadas. Los datos se organizan en una **Tabla de Contingencia**.
+
+### Ejemplo en R:
+
+Supongamos que analizamos si el uso de **Python vs R** influye en si un proyecto de IA se termina **A tiempo o Tarde**.
+
+```{r independencia}
+# 1. Crear la Tabla de Contingencia (Matriz de datos observados)
+datos_proyectos <- matrix(c(40, 10,  # Python: 40 a tiempo, 10 tarde
+                            20, 30), # R: 20 a tiempo, 30 tarde
+                          nrow = 2, byrow = TRUE)
+
+# Asignar nombres para claridad
+rownames(datos_proyectos) <- c("Python", "R")
+colnames(datos_proyectos) <- c("A Tiempo", "Tarde")
+
+print("--- Tabla Observada ---")
+print(datos_proyectos)
+
+# 2. Ejecutar la prueba Chi-cuadrada
+# Nota: R aplica corrección de continuidad por defecto en tablas 2x2. 
+# Para este ejemplo base, la desactivamos momentáneamente (correct = FALSE).
+test_independencia <- chisq.test(datos_proyectos, correct = FALSE)
+
+print(test_independencia)
+
+# 3. Ver Valores Esperados (Lo que pasaría si NO hubiera relación)
+print("--- Valores Esperados ---")
+print(test_independencia$expected)
+
+```
+
+**Interpretación:** Si el p-value es muy pequeño (ej. < 0.05), el lenguaje de programación sí influye en la puntualidad.
+
+---
+
+\newpage
+
+## 1.6 Pruebas de Bondad de Ajuste
+
+Se utiliza para **una sola variable**. Evalúa si una muestra de datos se ajusta a una distribución teórica (ej. Uniforme, Mendeliana, etc.).
+
+### Ejemplo en R: ¿Está cargado el dado?
+
+Lanzamos un dado 60 veces. Esperaríamos 10 veces cada cara (Uniforme).
+Observamos: 5, 5, 5, 5, 5, 35 (el 6 sale muchísimo).
+
+```{r bondad_ajuste}
+# Datos observados
+observados <- c(5, 5, 5, 5, 5, 35)
+
+# Probabilidades teóricas (1/6 para cada cara)
+probs_teoricas <- rep(1/6, 6)
+
+# Prueba
+test_bondad <- chisq.test(x = observados, p = probs_teoricas)
+
+print(test_bondad)
+
+```
+
+
+
+### 1. El cálculo del Estadístico  (Paso a Paso)
+
+* Hipótesis Nula (H0​): "El dado es honesto (todas las caras tienen la misma probabilidad)".
+
+* Hipótesis Alternativa (H1​): "El dado está cargado (no se ajusta a la teoría)".
+
+**Datos:**
+
+* Total de lanzamientos () = 60
+* Categorías () = 6 (las caras del dado)
+* **(Esperado):** Como la hipótesis es "Uniforme" (dado justo), esperamos que todas las caras salgan igual. .
+
+**La Tabla Maestra:**
+La fórmula es . Vamos a resolver esa fracción para cada cara y luego sumar todo.
+
+| Cara | Observado () | Esperado () | Resta () | Cuadrado  | División  |
+| --- | --- | --- | --- | --- | --- |
+| **1** | 5 | 10 | -5 | 25 | **2.5** |
+| **2** | 5 | 10 | -5 | 25 | **2.5** |
+| **3** | 5 | 10 | -5 | 25 | **2.5** |
+| **4** | 5 | 10 | -5 | 25 | **2.5** |
+| **5** | 5 | 10 | -5 | 25 | **2.5** |
+| **6** | 35 | 10 | 25 | 625 | **62.5** |
+| **SUMA** | **60** | **60** |  |  | **75.0** |
+
+**Resultado:** .
+*(¡Exactamente lo que nos dio R!)*
+
+---
+
+### 2. El cálculo del P-value (El "truco")
+
+Aquí viene la realidad dura: **Calcular el p-value exacto (ese `9.303e-15`) a mano con lápiz y papel es casi imposible.**
+
+¿Por qué? Porque el p-value es el **área bajo la curva** de la distribución Ji-cuadrada desde tu punto (75) hasta el infinito. Para sacarlo exacto, tendrías que resolver una integral compleja de la función de densidad Gamma:
+
+**¿Cómo se hace entonces en un examen?**
+En lugar de calcular el número exacto, usamos **Tablas de Distribución Ji-Cuadrada** para *estimarlo*.
+
+**Pasos para usar la tabla:**
+
+1. **Busca tus Grados de Libertad ():**
+Ya calculamos que . Vas a la **fila 5** de la tabla.
+2. **Busca tu valor  en esa fila:**
+Tienes que buscar el número **75** en esa fila.
+* Verás números como: 9.24, 11.07, 15.09...
+* La tabla suele terminar en un valor cercano a 20 (que corresponde a una probabilidad de 0.001).
+
+
+3. **Conclusión visual:**
+* Tu valor (75) es **muchísimo más grande** que el valor más alto de la tabla (aprox 20).
+* Cuanto más a la derecha estás en la tabla, más pequeño es el p-value.
+* **Respuesta de examen:** "Como 75 es mayor que el valor crítico de tabla (ej. 11.07 para p=0.05), el p-value es ."
+
+
+
+**En resumen:**
+
+* El **Estadístico (75)** lo calculas con la tabla de restas y divisiones.
+* El **P-value** lo estimas con la tabla de papel diciendo "es menor que 0.05" o "es menor que 0.001". Solo una computadora te da el `e-15`.
+* Como el p-value = 9.303e-15 (La probabilidad de que sea suerte) es muy bajo (mejor a 0.05), **rechazamos la hipótesis nula** y concluimos que el dado no es justo.
+
+---
+
+\newpage
+
+# Ejemplo
+
+Situación:  
+Imagina que eres el administrador de una base de datos. Tu jefe cree que los errores del servidor ocurren de forma pareja durante la semana laboral (Lunes a Viernes). Tú sospechas que los viernes, como todos hacen `deploy` antes de irse, hay más errores.  
+Vamos a probar quién tiene la razón.
+
+---
+
+### El Planteamiento
+
+Tienes un registro de **100 errores** ocurridos en la última semana.
+
+* **Total ():** 100 errores.
+* **Categorías ():** 5 días (Lunes, Martes, Miércoles, Jueves, Viernes).
+
+**Las Hipótesis:**
+
+* **(Hipótesis Nula - La del Jefe):** Los errores se distribuyen igual todos los días (Uniforme). "El día no importa".
+* **(Hipótesis Alternativa - La tuya):** Los errores NO se distribuyen igual. "Hay días más problemáticos que otros".
+
+---
+
+### Los Cálculos "A Mano"
+
+Primero, definimos lo **Observado ()** (tus datos reales) y lo **Esperado ()**.
+
+* **Calculando :** Si son 100 errores y 5 días, y el jefe tiene razón:
+
+
+
+**Tabla de Cálculo de :**
+
+| Día | Observado () | Esperado () | Resta () | Cuadrado  | División  |
+| --- | --- | --- | --- | --- | --- |
+| **Lunes** | 10 | 20 | -10 | 100 | **5.00** |
+| **Martes** | 15 | 20 | -5 | 25 | **1.25** |
+| **Miér** | 20 | 20 | 0 | 0 | **0.00** |
+| **Jueves** | 25 | 20 | 5 | 25 | **1.25** |
+| **Viernes** | 30 | 20 | 10 | 100 | **5.00** |
+| **SUMA** | **100** | **100** |  |  | **12.50** |
+
+**Tu Estadístico  calculado es: 12.5**
+
+#### ¿Cómo sabemos si 12.5 es mucho o poco? (Sin computadora)
+
+1. **Grados de libertad ():** .
+2. **Nivel de significancia ():** 0.05 (estándar).
+3. **Valor Crítico (Tabla):** Buscas en una tabla de papel (fila 4, columna 0.05) y el número es **9.49**.
+
+**Decisión:**
+Como tu valor (12.5) es **MAYOR** que el límite de la tabla (9.49), ganaste. La diferencia es demasiado grande para ser suerte.
+ **Rechazas . El jefe está equivocado.**
+
+---
+
+### La Solución en R
+
+Aquí tienes el código para comprobar tus cálculos manuales. Copia y pega:
+
+```r
+# --- DATOS ---
+# Tus observaciones reales (L, M, M, J, V)
+errores_observados <- c(10, 15, 20, 25, 30)
+
+# Probabilidades teóricas (Uniforme: 1/5 para cada día)
+probs_esperadas <- c(1/5, 1/5, 1/5, 1/5, 1/5)
+
+# --- PRUEBA ---
+test <- chisq.test(x = errores_observados, p = probs_esperadas)
+
+# --- RESULTADOS ---
+print(test)
+
+# Para ver si rechazamos o no usando R:
+if(test$p.value < 0.05) {
+  cat("\nCONCLUSIÓN: P-value es menor a 0.05.\nRECHAZAMOS la Hipótesis Nula.\nLos errores NO ocurren por igual todos los días (Tú tenías razón).")
+} else {
+  cat("\nCONCLUSIÓN: No hay evidencia suficiente para rechazar al jefe.")
+}
+
+```
+
+### ¿Qué te va a salir en la consola?
+
+Te saldrá algo así:
+
+* `X-squared = 12.5` (Exacto lo que calculamos a mano).
+* `df = 4` (Grados de libertad).
+* `p-value = 0.01399`
+
+**Interpretación del P-value:**
+El p-value (0.014) es menor que tu riesgo permitido (0.05).
+Esto confirma matemáticamente que la probabilidad de ver esos datos por "pura suerte" es bajísima (1.4%). Así que, efectivamente, **algo pasa los viernes**.
+
+\newpage
+
+---
+
+
+# 3. Medidas de Asociación y Correcciones
+
+## 1.7 Coeficiente de Contingencia ($C$)
+
+El valor de  depende del tamaño de la muestra (). Para medir la **intensidad** de la relación (similar a una correlación, de 0 a 1), usamos :
+
+$$ C = \sqrt{\frac{\chi^2}{\chi^2 + n}} $$
+
+```{r coeficiente}
+chi_valor <- test_independencia$statistic
+n_total <- sum(datos_proyectos)
+
+coef_contingencia <- sqrt(chi_valor / (chi_valor + n_total))
+
+cat(sprintf("Coeficiente de Contingencia: %.4f\n", coef_contingencia))
+
+```
+
+## 1.8 y 1.9 Corrección de Yates
+
+La distribución  es continua, pero las frecuencias son discretas. Esto causa error en muestras pequeñas. La **Corrección de Yates** resta 0.5 a la diferencia absoluta.
+
+$$ \chi^2_{Yates} = \sum \frac{(|O_i - E_i| - 0.5)^2}{E_i} $$
+
+### ¿Cuándo aplicarla?
+
+* Principalmente en tablas **2x2**.
+* Crucial cuando alguna frecuencia esperada es pequeña ( o ).
+* **En R:** Se activa con `correct = TRUE`.
+
+```{r yates}
+# Ejemplo con tabla pequeña donde Yates es necesario
+tabla_pequena <- matrix(c(4, 6, 
+                          3, 7), 
+                        nrow = 2)
+
+# Prueba CON corrección de Yates (Default en R para 2x2)
+test_yates <- chisq.test(tabla_pequena, correct = TRUE)
+
+print("--- Resultado con Corrección de Yates ---")
+print(test_yates)
+
+```

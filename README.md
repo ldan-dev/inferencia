@@ -27,6 +27,30 @@
 
 # Concepts
 - 
+prueba ji cuadrado
+prueba de significancia
+modelado lineal generalizado
+metodo de monte carlo
+prueba de Markov
+
+tareas:
+
+lyM_Tarea_XX_
+
+practicas:
+
+lyM_Practica_XX_Equipo_XX.pdf
+
+id= identicamente distribuidos
+iid= identicamente distribuidos e independientes
+
+
+-- 
+
+cdf es la funcion de distribucion acumulada (valores acumulados, de 0 a x)
+pdf es la funcion de densidad de probabilidad (valores puntuales)
+
+pdf es derivada de la cdf
 
 # Resources
 - [text](link)
