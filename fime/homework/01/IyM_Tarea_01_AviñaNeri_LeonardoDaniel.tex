@@ -1,0 +1,166 @@
+\documentclass{report} % clase de documento
+
+% paquetes necesarios
+\usepackage{pdfpages} % Paquete para incluir PDFs
+\usepackage{fancyhdr} % Encabezado y pie de página
+\usepackage{geometry} % Márgenes del documento
+\usepackage[utf8]{inputenc} % Codificación de caracteres
+\usepackage[spanish]{babel} % Idioma del documento
+\usepackage{amsmath} % Paquete para escribir fórmulas matemáticas
+\usepackage{graphicx} % Paquete para incluir imágenes
+\usepackage{tikz} % Paquete para dibujar en LaTeX
+\usepackage[colorlinks, linkcolor=black]{hyperref} % Paquete para hipervínculos
+% \usepackage{lipsum} % Paquete para generar texto de ejemplo
+
+% configuración de los hipervínculos del documento (colores)
+\hypersetup{
+    colorlinks=true, % false: boxed links; true: colored links
+    linkcolor=black, % color of internal links
+    citecolor=black, % color of links to bibliography
+    filecolor=black, % color of file links
+    urlcolor=black   % color of external links
+}
+
+\geometry{margin=1in} % Márgenes de las páginas
+
+% configuración de los encabezados y pies de página
+\pagestyle{fancy} % Encabezado y pie de página
+\fancyhead{} % Limpia el encabezado
+\fancyhead[L]{Leonardo Daniel Aviña Neri} % Encabezado a la izqui
+\fancyhead[R]{UNIVERSIDAD DE GUANAJUATO} % Encabezado a la derecha
+
+\begin{document} % Inicio del documento
+
+\begin{titlepage} % Portada
+
+    % \begin{tikzpicture}[remember picture, overlay]
+    %     \fill[blue!10,opacity=0.5] (current page.north west) rectangle ([yshift=-\paperheight/1]current page.north east);
+    % \end{tikzpicture}
+
+    \begin{flushleft}
+        \includegraphics[width=0.4\textwidth]{../../../img/logo_ug.png} % Logo de la universidad
+    \end{flushleft}
+
+    \begin{flushright}
+        \vspace{-1.6cm}
+        \textbf{UNIVERSIDAD DE GUANAJUATO}
+    \end{flushright}
+
+    \vspace{2cm}
+
+    \begin{center}
+        \textbf{\Huge Tarea 01  } % Título en negritas y muy grande
+    \end{center}
+
+    \vspace{2cm}
+    
+    \begin{flushleft}
+        \hspace*{4cm}
+        \textbf{UDA: }Inferencia y Modelado Probabilista \\
+        \hspace*{4cm}
+        \textbf{DOCENTE: }Juan José Cárdenas Cornejo \\
+        \hspace*{4cm}
+        \textbf{ALUMNO: }Leonardo Daniel Aviña Neri \\
+        \hspace*{4cm}
+        \textbf{FECHA DE ENTREGA: }  13/03/2026 \\
+        \hspace*{4cm}
+        \textbf{CARRERA:} Licenciatura En Ingeniería De Datos \\
+        \hspace*{4cm}
+        E Inteligencia Artificial (LIDIA) \\
+        \hspace*{4cm}
+        % \textbf{CLAVE UDA:}
+    \end{flushleft}
+
+    \vfill
+
+    \begin{center}
+        \includegraphics[width=0.4\textwidth]{../../../img/logo_grande.jpg} \\ % Imagen centrada al final de la hoja
+        \vspace{0.3cm}
+        Semestre Enero-Junio \the\year \\
+        Campus Irapuato-Salamanca
+    \end{center}
+\end{titlepage}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% indice
+\tableofcontents
+% \listoffigures % Lista de figuras (opcional)
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% inicio del contenido del documento
+
+% \includepdf[pages=-]{archivo} % Incluye un PDF con todas las páginas
+
+% \include{ch-dedicatoria} % Incluye el archivo ch-dedicatoria.tex
+% \newpage
+
+% \include{ch-portada-p1}
+
+\chapter{ENUNCIADOS DE LA TAREA PARTE I}
+Responda o defina los siguientes conceptos
+
+\section{Preguntas iniciales}
+
+\begin{enumerate}
+    \item \textbf{Defina qué es la inferencia.}
+        La inferencia es el proceso de realizar pruebas y cálculos matemáticos y estadísticos para aprobar o rechazar una hipótesis de una población a partir de una muestra dada
+    \item \textbf{Enumere los pasos para realizar una inferencia.}
+    \item \begin{enumerate}
+        \item \textbf{Plantear las hipótesis}: nula $H_0$ (no hay diferencia) y la hipótesis alternativa ($H_1$) 
+        \item \textbf{Formulación:} Selección del modelo y definición de parámetros.
+        \item \textbf{Obtención de datos}
+        \item \textbf{Estimación:} Cálculo de parámetros desconocidos
+        \item \textbf{Contraste de hipótesis:} Evaluación de ($H_0$) frente a un nivel de significancia $\alpha$
+        \item \textbf{Evaluación:} Medición de errores Tipo I (rechazar $H_0$, falso positivo, declarar culpable a un inocente) y Tipo II (NO rechazar una $H_0$ falsa, falso negativo, dejar libre a un culpable), y análisis de potencia
+        \item \textbf{Validación}: Comunicación de limitaciones y validación con datos nuevos.
+    \end{enumerate}
+
+    \item \textbf{Escriba qué es un modelo probabilista.}
+    \item \textbf{Pasos para el desarrollo de un modelo probabilista.}
+    \item \textbf{Defina qué es la prueba chi-cuadrada.}
+    \item \textbf{Tipos de prueba donde se aplica la prueba chi-cuadrada.}
+    \item \textbf{¿Qué son los grados de libertad?}
+    \item \textbf{Defina qué es el nivel de significancia.}
+    \item \textbf{¿Qué es la prueba de bondad de ajuste?}
+    \item \textbf{¿Qué es una tabla de contingencia?}
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{\texorpdfstring{EJERCICIOS PRUEBA $\chi$}{EJERCICIOS PRUEBA chi}}
+\section{Instrucciones}
+Para cada uno de los siguientes ejercicios, realice la prueba de hipótesis completa:
+
+\begin{enumerate}
+    \item Plantee las hipótesis nula (\(H_0\)) y alternativa (\(H_1\)).
+    \item Establezca un nivel de significancia de \(\alpha = 0.05\).
+    \item Calcule las frecuencias esperadas y el estadístico de prueba
+    \[
+        \chi^2 \;=\; \sum_{i}\frac{(O_i - E_i)^2}{E_i}.
+    \]
+    \item Determine los grados de libertad y el valor crítico.
+    \item Redacte su conclusión en el contexto del problema.
+\end{enumerate}
+
+A continuación, se presentan los ejercicios:
+
+% \includepdfmerge[pages=-]{document}
+
+% este es mi footnote:\footnote{Este es un pie de página!} \
+% con footnotemark\footnotemark puedo hacer un placeholder y no definirlo hasta despues y refernciarlo despues \footnotemark[\value{footnote}] 
+% \footnotetext{este es el footnotemark}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% un apendice es una sección que se añade al final del documento para incluir información adicional
+% \appendix
+% \include{apendix} % Incluye el archivo c
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% para incluir la bibliografía :
+% \newpage
+% \bibliographystyle{unsrt}  % unsorted = orden de citación
+% \bibliography{ref} % Incluye el archivo ref.bib
+
+\end{document}

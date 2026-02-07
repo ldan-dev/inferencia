@@ -9,7 +9,7 @@
 <meta name="author" content="Leonardo Daniel Aviña Neri">
 <meta name="dcterms.date" content="2026-01-21">
 
-<title>Guía Maestra: Prueba de Ji-Cuadrada (Chi-cuadrada)</title>
+<title>Clase 01: Prueba chi-cuadrada</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -78,7 +78,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Guía Maestra: Prueba de Ji-Cuadrada (Chi-cuadrada)</h1>
+<h1 class="title">Clase 01: Prueba chi-cuadrada</h1>
 </div>
 
 
@@ -109,6 +109,58 @@ window.Quarto = {
 
 <section id="introducción" class="level1">
 <h1>Introducción</h1>
+<p>Formulación:<br>
+1. Selección del modelo y definición de parámetros.<br>
+2. Obtención de datos.<br>
+3. Estimación: Cálculo de parámetros desconocidos.<br>
+4. Contraste de hipótesis: Evaluación de H0 frente a un nivel de significancia <span class="math inline">\(\alpha\)</span>.<br>
+5. Evaluación: Medición de errores Tipo I y II, y análisis de potencia.<br>
+6. Validación: Comunicación de limitaciones y validación con datos nuevos.</p>
+<ul>
+<li><strong>Error Tipo I (<span class="math inline">\(\alpha\)</span>)</strong>: Rechazar una hipótesis nula (<span class="math inline">\(H_0\)</span>) verdadera (falso positivo). Se asocia al nivel de significancia, comúnmente (0.05). Ejemplo: declarar culpable a un inocente.</li>
+<li><strong>Error Tipo II (<span class="math inline">\(\beta\)</span>)</strong>: No rechazar <span class="math inline">\(H_0\)</span> cuando es falsa (falso negativo). Su probabilidad <span class="math inline">\(\beta\)</span> está relacionada con la potencia de la prueba (<span class="math inline">\(1-\beta\)</span>). Ejemplo: dejar libre a un culpable.</li>
+</ul>
+<section id="tabla-comparativa-de-errores" class="level3">
+<h3 class="anchored" data-anchor-id="tabla-comparativa-de-errores">Tabla comparativa de errores</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Escenario de <span class="math inline">\(H_0\)</span></th>
+<th>Rechazar <span class="math inline">\(H_0\)</span></th>
+<th>No rechazar <span class="math inline">\(H_0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(H_0\)</span> verdadera</td>
+<td>Error Tipo I (Falso positivo)</td>
+<td>Decisión correcta</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(H_0\)</span> falsa</td>
+<td>Decisión correcta</td>
+<td>Error Tipo II (Falso negativo)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="puntos-clave" class="level3">
+<h3 class="anchored" data-anchor-id="puntos-clave">Puntos clave</h3>
+<ul>
+<li>Disminuir <span class="math inline">\(\alpha\)</span> (error tipo I) suele incrementar <span class="math inline">\(\beta\)</span> (error tipo II) si no se ajusta el tamaño de la muestra.</li>
+<li>El error Tipo II es más grave cuando se asume que un tratamiento ineficaz es efectivo.</li>
+<li>El error Tipo I es más grave cuando un falso positivo tiene graves consecuencias (ej. pruebas de seguridad).</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="prueba-de-ji-cuadrada-chi-cuadrada" class="level1">
+<h1>Prueba de Ji-Cuadrada (Chi-cuadrada)</h1>
 <section id="fundamento-teorico" class="level2">
 <h2 class="anchored" data-anchor-id="fundamento-teorico">Fundamento teorico</h2>
 <p>La prueba se basa en el teorema del limite central, cuando el tamaño de la muestra es grande, la discrepancia estandariza tiende a una distribución normal estándar (Z).</p>
@@ -118,11 +170,11 @@ Z_i = \frac{(O_i - E_i)^2}{\sqrt{E_i}} \approx N(0,1)
 </section>
 <section id="definición" class="level2">
 <h2 class="anchored" data-anchor-id="definición">Definición</h2>
-<p>pasos: 1. Plantear <span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span><br>
-2. calcular frecuencias esperadas <span class="math inline">\(E_i\)</span><br>
+<p>pasos:<br>
+1. Plantear <span class="math inline">\(H_0\)</span> (no hay diferencia) y <span class="math inline">\(H_1\)</span> (hay diferencia) 2. calcular frecuencias esperadas <span class="math inline">\(E_i\)</span><br>
 3. calcular estadistico <span class="math inline">\(\chi^2\)</span><br>
-4. determinar los grados de libertad k (k = n - 1 - p) y el valor critico (<span class="math inline">\(\chi^2_{\alpha, k}\)</span>)<br>
-5. <strong>Regla de decisión</strong>: Si <span class="math display">\[\chi^2_{Obs} &gt; \chi^2_{critico}\]</span> se rechaza <span class="math inline">\(H_0\)</span></p>
+4. determinar los grados de libertad k <span class="math inline">\((k = n - 1 - p)\)</span> y el valor critico (<span class="math inline">\(\chi^2_{k, 1 - \alpha}\)</span>)<br>
+5. <strong>Regla de decisión</strong>: Si <span class="math inline">\(\chi^2_{Obs} &gt; \chi^2_{critico}\)</span> se rechaza <span class="math inline">\(H_0\)</span></p>
 </section>
 <section id="ejemplo" class="level2">
 <h2 class="anchored" data-anchor-id="ejemplo">Ejemplo</h2>

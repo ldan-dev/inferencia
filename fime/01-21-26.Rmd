@@ -1,5 +1,5 @@
 ---
-title: "Guía Maestra: Prueba de Ji-Cuadrada (Chi-cuadrada)"
+title: "Clase 01: Prueba chi-cuadrada"
 author: "Leonardo Daniel Aviña Neri"
 date: "01-21-26"
 output: 
@@ -15,6 +15,35 @@ knitr::opts_chunk$set(echo = TRUE)
 
 # Introducción
 
+Formulación:    
+1. Selección del modelo y definición de parámetros.  
+2. Obtención de datos.  
+3. Estimación: Cálculo de parámetros desconocidos.  
+4. Contraste de hipótesis: Evaluación de H0 frente a un nivel de significancia $\alpha$.  
+5. Evaluación: Medición de errores Tipo I y II, y análisis de potencia.  
+6. Validación: Comunicación de limitaciones y validación con datos nuevos.  
+
+
+- **Error Tipo I ($\alpha$)**: Rechazar una hipótesis nula ($H_0$) verdadera (falso positivo). Se asocia al nivel de significancia, comúnmente (0.05). Ejemplo: declarar culpable a un inocente.
+- **Error Tipo II ($\beta$)**: No rechazar $H_0$ cuando es falsa (falso negativo). Su probabilidad $\beta$ está relacionada con la potencia de la prueba ($1-\beta$). Ejemplo: dejar libre a un culpable.
+
+### Tabla comparativa de errores
+
+| Escenario de $H_0$      | Rechazar $H_0$           | No rechazar $H_0$        |
+|---------------------------|----------------------------|----------------------------|
+| $H_0$ verdadera         | Error Tipo I (Falso positivo) | Decisión correcta          |
+| $H_0$ falsa             | Decisión correcta          | Error Tipo II (Falso negativo) |
+
+### Puntos clave
+
+- Disminuir $\alpha$ (error tipo I) suele incrementar $\beta$ (error tipo II) si no se ajusta el tamaño de la muestra.
+- El error Tipo II es más grave cuando se asume que un tratamiento ineficaz es efectivo.
+- El error Tipo I es más grave cuando un falso positivo tiene graves consecuencias (ej. pruebas de seguridad).
+
+-----------
+
+# Prueba de Ji-Cuadrada (Chi-cuadrada)
+
 ## Fundamento teorico
 
 La prueba se basa en el teorema del limite central, cuando el tamaño de la muestra es grande, la discrepancia estandariza tiende a una distribución normal estándar (Z).
@@ -26,12 +55,12 @@ $$
 ## Definición
 
 
-pasos:
-1. Plantear $H_0$ y $H_1$  
+pasos:  
+1. Plantear $H_0$ (no hay diferencia) y $H_1$  (hay diferencia)
 2. calcular frecuencias esperadas $E_i$  
 3. calcular estadistico $\chi^2$  
-4. determinar los grados de libertad k (k = n - 1 - p) y el valor critico ($\chi^2_{\alpha, k}$)  
-5. **Regla de decisión**: Si $$\chi^2_{Obs} > \chi^2_{critico}$$ se rechaza $H_0$
+4. determinar los grados de libertad k $(k = n - 1 - p)$ y el valor critico ($\chi^2_{k, 1 - \alpha}$)  
+5. **Regla de decisión**: Si $\chi^2_{Obs} > \chi^2_{critico}$ se rechaza $H_0$
 
 ## Ejemplo
 
