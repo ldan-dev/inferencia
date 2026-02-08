@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.12.16)  7 FEB 2026 16:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.12.16)  7 FEB 2026 21:08
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -592,12 +592,12 @@ Package hyperref Info: Link coloring ON on input line 32.
 \@outlinefile=\write4
 \openout4 = `IyM_Tarea_01_AviñaNeri_LeonardoDaniel.out'.
 
-<../../../img/logo_ug.png, id=23, 450.483pt x 131.0496pt>
+<../../../img/logo_ug.png, id=19, 450.483pt x 131.0496pt>
 File: ../../../img/logo_ug.png Graphic file (type png)
 <use ../../../img/logo_ug.png>
 Package pdftex.def Info: ../../../img/logo_ug.png  used on input line 41.
 (pdftex.def)             Requested size: 187.89914pt x 54.6625pt.
-<../../../img/logo_grande.jpg, id=25, 400.49625pt x 464.23438pt>
+<../../../img/logo_grande.jpg, id=21, 400.49625pt x 464.23438pt>
 File: ../../../img/logo_grande.jpg Graphic file (type jpg)
 <use ../../../img/logo_grande.jpg>
 Package pdftex.def Info: ../../../img/logo_grande.jpg  used on input line 77.
@@ -631,21 +631,21 @@ LaTeX Info: Redefining \. on input line 22.
 LaTeX Info: Redefining \% on input line 22.
 )
 Package rerunfilecheck Info: File `IyM_Tarea_01_AviñaNeri_LeonardoDaniel.out' has not changed.
-(rerunfilecheck)             Checksum: 0C627D469DC3D2CB6643CFF58E37BE59;633.
+(rerunfilecheck)             Checksum: 9E2BE77C4F932B9F16B1C95FEEF65014;514.
  ) 
 Here is how much of TeX's memory you used:
- 22268 strings out of 476034
- 414392 string characters out of 5792863
- 1862388 words of memory out of 6000000
- 42321 multiletter control sequences out of 15000+600000
- 518028 words of font info for 52 fonts, out of 8000000 for 9000
+ 22284 strings out of 476034
+ 414548 string characters out of 5792863
+ 1863388 words of memory out of 6000000
+ 42329 multiletter control sequences out of 15000+600000
+ 520477 words of font info for 60 fonts, out of 8000000 for 9000
  1137 hyphenation exceptions out of 8191
- 84i,12n,80p,562b,562s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
-Output written on build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.pdf (5 pages, 353058 bytes).
+ 84i,12n,80p,562b,627s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
+Output written on build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.pdf (5 pages, 372936 bytes).
 PDF statistics:
- 144 PDF objects out of 1000 (max. 8388607)
- 112 compressed objects within 2 object streams
+ 150 PDF objects out of 1000 (max. 8388607)
+ 114 compressed objects within 2 object streams
  37 named destinations out of 1000 (max. 500000)
- 55 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 47 words of extra memory for PDF output out of 10000 (max. 10000000)
 

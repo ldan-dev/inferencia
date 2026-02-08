@@ -133,25 +133,56 @@ Responda o defina los siguientes conceptos
     \end{enumerate}
 
     \item \textbf{Defina qué es la prueba chi-cuadrada.}
-        Método inferencial para evaluar las discrepancias entre las frecuencias observadas ($O_i$) y las esperadas ($E_i$).
+    \begin{itemize}
+        \item Método inferencial para evaluar las discrepancias entre las frecuencias observadas ($O_i$) y las esperadas ($E_i$).
+        \item Se utiliza bajo la hipótesis nula H0, que asume la ausencia de una diferencia significativa.
+    \end{itemize}
         
     \item \textbf{Tipos de prueba donde se aplica la prueba chi-cuadrada.}
-        Cuando nuestras variables de interés son categóricas
+        \begin{itemize}
+            \item \textbf{Naturaleza de los datos}: Los datos deben ser categóricos (nominales u ordinales).
+            \item \textbf{Independencia}: Las observaciones deben ser independientes entre sí.
+            \item \textbf{Frecuencias esperadas}: $E_i \geq 5$ en al menos el 80 \% de las categorías; ninguna debe ser menor que 1
+        \end{itemize}
 
     \item \textbf{¿Qué son los grados de libertad?}
+        \begin{itemize}
+            \item Es el número de valores que pueden variar libremente tras imponer restricciones.
+            \item Representan información independiente para estimar la variabilidad.
+            \item A mayor df, más fiable es la estimación de la varianza
+            \item Los grados de libertad cuantifican cuántas cantidades independientes subyacen a una estadística, ajustándose a las restricciones impuestas por la estimación de los parámetros, y son esenciales para caracterizar correctamente las distribuciones de las pruebas estadísticas.
+        \end{itemize}
 
     \item \textbf{Defina qué es el nivel de significancia.}
+        Umbral que define la probabilidad máxima de cometer un Error Tipo I (rechazar $H_0$, falso positivo, declarar culpable a un inocente).
+        Si $\alpha = 0.05$, aceptamos un riesgo del 5 \% de rechazar $H_0$ cuando $H_0$ es cierta.
 
     \item \textbf{¿Qué es la prueba de bondad de ajuste?}
+        Es una prueba de hipótesis no paramétrica que cuantifica la discrepancia entre las frecuencias observadas en una muestra y las esperadas si la población siguiera una distribución de probabilidad teórica específica.\\
+        Su objetivo es determinar si existe evidencia estadística suficiente para afirmar que los datos no provienen de la distribución supuesta
+        \\
+        Dada una variable aleatoria X y una función de distribución propuesta F(x): 
+        \begin{itemize}
+            \item \boldmath{$H_0$: } Los datos observados siguen la distribución especificada por F(x)
+            \item \boldmath{$H_1$: } Los datos observados no siguen la distribución especificada
+        \end{itemize}
 
     \item \textbf{¿Qué es una tabla de contingencia?}
+        \begin{itemize}
+            \item Representación matricial de la frecuencia conjunta de dos variables categóricas
+            \item \textbf{Estructura}: filas (Variable A) y columnas (Variable B).
+            \item El Total general n es la suma de todas las celdas.
+
+        \end{itemize}
 
 \end{enumerate}
+
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter{\texorpdfstring{EJERCICIOS PRUEBA $\chi$}{EJERCICIOS PRUEBA chi}}
-\section{Instrucciones}
+\section*{Instrucciones}
 Para cada uno de los siguientes ejercicios, realice la prueba de hipótesis completa:
 
 \begin{enumerate}
