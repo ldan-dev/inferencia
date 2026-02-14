@@ -1,8 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1770520107.18191 "/home/ldan/Documents/0_uni/4to_sem/inferencia/fime/homework/01/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.tex" "build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.pdf" "IyM_Tarea_01_AviñaNeri_LeonardoDaniel" 1770520108.02431 0
+["pdflatex"] 1771029008.96126 "/home/ldan/Documents/0_uni/4to_sem/inferencia/fime/homework/01/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.tex" "build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.pdf" "IyM_Tarea_01_AviñaNeri_LeonardoDaniel" 1771029010.11522 0
   "../../../img/logo_grande.jpg" 1770502055.06463 184662 ec122a277707b078c186a230c0c3d4a5 ""
   "../../../img/logo_ug.png" 1770500483.78106 76328 7ce4196abc36517d0ce81faa84787e0f ""
-  "/home/ldan/Documents/0_uni/4to_sem/inferencia/fime/homework/01/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.tex" 1770520106.07128 9998 812093f3ef1c05a1af44fd85e2411550 ""
+  "/home/ldan/Documents/0_uni/4to_sem/inferencia/fime/homework/01/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.tex" 1771029007.40949 10011 12c4f98eeb5e745d18c3fc277a83d2c6 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm" 1246382020 1120 1e8878807317373affa7f7bba4cf2f6a ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy7.tfm" 1246382020 1120 7f9f170e8aa57527ad6c49feafd45d54 ""
@@ -165,10 +165,11 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1764115200 40900 887e0dc8cac988a9e9c574af364cf837 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1765133771.5212 4547809 72a019b3ea2e5a9ca986a536dc67eb1c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1765887885 7759946 241dad39943b12b0e7e2c9e60bf3c7f2 ""
-  "IyM_Tarea_01_AviñaNeri_LeonardoDaniel.tex" 1770520106.07128 9998 812093f3ef1c05a1af44fd85e2411550 ""
-  "build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.aux" 1770520107.92729 1237 b09d243c206af66eec756a742599cd40 "pdflatex"
-  "build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.out" 1770520107.92929 514 9e2be77c4f932b9f16b1c95feef65014 "pdflatex"
-  "build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.toc" 1770520107.92929 276 4b57166ed9a104e36346c47eb04c2fe4 "pdflatex"
+  "IyM_Tarea_01_AviñaNeri_LeonardoDaniel.tex" 1771029007.40949 10011 12c4f98eeb5e745d18c3fc277a83d2c6 ""
+  "IyM_Tarea_01_ejercicios.pdf" 1771028889.50948 16326656 23b04923ced4cf5888bd0350c9207956 ""
+  "build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.aux" 1771029009.99512 1238 10de9bf8dac9c5e4633be509f03b2734 "pdflatex"
+  "build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.out" 1771029009.99555 514 9e2be77c4f932b9f16b1c95feef65014 "pdflatex"
+  "build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.toc" 1771029009.99555 276 4b57166ed9a104e36346c47eb04c2fe4 "pdflatex"
   (generated)
   "build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.aux"
   "build/IyM_Tarea_01_AviñaNeri_LeonardoDaniel.log"
