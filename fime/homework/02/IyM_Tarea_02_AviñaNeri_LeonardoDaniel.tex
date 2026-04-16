@@ -1,0 +1,229 @@
+\documentclass{report} % clase de documento
+
+% paquetes necesarios
+\usepackage{pdfpages} % Paquete para incluir PDFs
+\usepackage{fancyhdr} % Encabezado y pie de página
+\usepackage{geometry} % Márgenes del documento
+\usepackage[utf8]{inputenc} % Codificación de caracteres
+\usepackage[spanish]{babel} % Idioma del documento
+\usepackage{amsmath} % Paquete para escribir fórmulas matemáticas
+\usepackage{graphicx} % Paquete para incluir imágenes
+\usepackage{tikz} % Paquete para dibujar en LaTeX
+\usepackage[colorlinks, linkcolor=black]{hyperref} % Paquete para hipervínculos
+% \usepackage{lipsum} % Paquete para generar texto de ejemplo
+
+% configuración de los hipervínculos del documento (colores)
+\hypersetup{
+    colorlinks=true, % false: boxed links; true: colored links
+    linkcolor=black, % color of internal links
+    citecolor=black, % color of links to bibliography
+    filecolor=black, % color of file links
+    urlcolor=black   % color of external links
+}
+
+\geometry{margin=1in} % Márgenes de las páginas
+
+% configuración de los encabezados y pies de página
+\pagestyle{fancy} % Encabezado y pie de página
+\fancyhead{} % Limpia el encabezado
+\fancyhead[L]{Leonardo Daniel Aviña Neri} % Encabezado a la izqui
+\fancyhead[R]{UNIVERSIDAD DE GUANAJUATO} % Encabezado a la derecha
+
+\begin{document} % Inicio del documento
+
+\begin{titlepage} % Portada
+
+    % \begin{tikzpicture}[remember picture, overlay]
+    %     \fill[blue!10,opacity=0.5] (current page.north west) rectangle ([yshift=-\paperheight/1]current page.north east);
+    % \end{tikzpicture}
+
+    \begin{flushleft}
+        \includegraphics[width=0.4\textwidth]{../../../img/logo_ug.png} % Logo de la universidad
+    \end{flushleft}
+
+    \begin{flushright}
+        \vspace{-1.6cm}
+        \textbf{UNIVERSIDAD DE GUANAJUATO}
+    \end{flushright}
+
+    \vspace{2cm}
+
+    \begin{center}
+        \textbf{\Huge Tarea 02  } % Título en negritas y muy grande
+    \end{center}
+
+    \vspace{2cm}
+    
+    \begin{flushleft}
+        \hspace*{4cm}
+        \textbf{UDA: }Inferencia y Modelado Probabilista \\
+        \hspace*{4cm}
+        \textbf{DOCENTE: }Juan José Cárdenas Cornejo \\
+        \hspace*{4cm}
+        \textbf{ALUMNO: }Leonardo Daniel Aviña Neri \\
+        \hspace*{4cm}
+        \textbf{FECHA DE ENTREGA: }  22/03/2026 \\
+        \hspace*{4cm}
+        \textbf{CARRERA:} Licenciatura En Ingeniería De Datos \\
+        \hspace*{4cm}
+        E Inteligencia Artificial (LIDIA) \\
+        \hspace*{4cm}
+        % \textbf{CLAVE UDA:}
+    \end{flushleft}
+
+    \vfill
+
+    \begin{center}
+        \includegraphics[width=0.4\textwidth]{../../../img/logo_grande.jpg} \\ % Imagen centrada al final de la hoja
+        \vspace{0.3cm}
+        Semestre Enero-Junio \the\year \\
+        Campus Irapuato-Salamanca
+    \end{center}
+\end{titlepage}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% indice
+\tableofcontents
+% \listoffigures % Lista de figuras (opcional)
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% inicio del contenido del documento
+
+% \includepdf[pages=-]{archivo} % Incluye un PDF con todas las páginas
+
+% \include{ch-dedicatoria} % Incluye el archivo ch-dedicatoria.tex
+% \newpage
+
+% \include{ch-portada-p1}
+
+\chapter{ENUNCIADOS DE LA TAREA PARTE I}
+Responda o defina los siguientes conceptos
+
+\section{Preguntas iniciales}
+
+Instrucciones: Seleccione la opción que responda correctamente a cada planteamiento,
+según lo visto en el tema: Pruebas de Significancia.
+
+\begin{enumerate}
+    \item ¿Qué representa la Hipótesis Nula ($H_0$) en un estudio estadístico?
+    \begin{itemize}
+        \item A) La afirmación que el investigador busca demostrar como verdadera.
+        \item B) El ``status quo'' o la ausencia de efecto o diferencia.
+        \item C) La probabilidad de que un resultado sea atípico.
+        \item D) El valor máximo de error permitido en la prueba.
+    \end{itemize}
+
+    \item Si un investigador rechaza la hipótesis nula cuando esta es en realidad verdadera, ¿en qué tipo de error ha incurrido?
+    \begin{itemize}
+        \item A) Error tipo II ($\beta$) o falso negativo.
+        \item B) Error de sesgo de selección.
+        \item C) Error tipo I ($\alpha$) o falso positivo.
+        \item D) Error de potencia estadística.
+    \end{itemize}
+
+    \item ¿Cuál es la definición técnica del Valor-p (p-value)?
+    \begin{itemize}
+        \item A) La probabilidad de que la hipótesis alternativa sea falsa.
+        \item B) El nivel de significancia elegido arbitrariamente por el analista.
+        \item C) La probabilidad de obtener un estadístico al menos tan extremo como el observado, asumiendo que $H_0$ es cierta.
+        \item D) El punto exacto donde la curva de distribución Z corta el eje de las abscisas.
+    \end{itemize}
+
+    \item Para que la aproximación normal (Prueba Z) sea válida en el análisis de una proporción, ¿qué condición debe cumplirse?
+    \begin{itemize}
+        \item A) El tamaño de la muestra debe ser menor a 30.
+        \item B) Se debe cumplir que $n \cdot p_0 \geq 10$ y $n \cdot (1 - p_0) \geq 10$.
+        \item C) La desviación estándar de la población debe ser desconocida.
+        \item D) Los datos deben provenir de una distribución sesgada a la derecha.
+    \end{itemize}
+
+    \item ¿Cuál es el motivo principal por el que William Sealy Gosset desarrolló la distribución t-Student en la cervecería Guinness?
+    \begin{itemize}
+        \item A) Para analizar grandes volúmenes de datos en la nube.
+        \item B) Porque la distribución Normal (Z) subestimaba el error al trabajar con muestras pequeñas y varianza poblacional desconocida.
+        \item C) Para evitar el espionaje industrial publicando bajo un seudónimo.
+        \item D) Para calcular la probabilidad de éxito en experimentos binarios.
+    \end{itemize}
+
+    \item En la práctica de la ciencia de datos, ¿cuándo se prefiere utilizar la Prueba t de Welch en lugar de la t-Student clásica?
+    \begin{itemize}
+        \item A) Cuando las muestras son emparejadas (antes y después).
+        \item B) Siempre que se conozca la desviación estándar poblacional ($\sigma$).
+        \item C) Cuando no se puede asumir que las varianzas de las dos poblaciones comparadas son iguales.
+        \item D) Únicamente cuando el tamaño de la muestra es superior a 100.
+    \end{itemize}
+
+    \item ¿Qué evalúa fundamentalmente la distribución F de Fisher-Snedecor?
+    \begin{itemize}
+        \item A) La diferencia entre dos medias muestrales pequeñas.
+        \item B) Razones (cocientes) entre dos varianzas independientes.
+        \item C) La proporción de éxitos en un experimento binomial.
+        \item D) El desplazamiento de la media respecto a un valor histórico.
+    \end{itemize}
+
+    \item En un Análisis de Varianza (ANOVA), ¿cómo se divide matemáticamente la variabilidad total de los datos?
+    \begin{itemize}
+        \item A) En error tipo I y error tipo II.
+        \item B) En varianza explicada (Señal) y varianza no explicada (Ruido).
+        \item C) En proporciones de éxito y proporciones de fracaso.
+        \item D) En valores críticos superiores e inferiores.
+    \end{itemize}
+
+    \item ¿Cuál de los siguientes es un componente fundamental de la estructura de un Intervalo de Confianza (IC)?
+    \begin{itemize}
+        \item A) Hipótesis Nula $\pm$ Margen de Error.
+        \item B) Estimador Puntual $\pm$ (Valor Crítico $\times$ Error Estándar).
+        \item C) Valor-p $\times$ Nivel de Significancia.
+        \item D) Grados de Libertad / Desviación Estándar.
+    \end{itemize}
+
+    \item Según los principios de la clase, si incrementamos el tamaño de la muestra ($n$) en un intervalo de confianza:
+    \begin{itemize}
+        \item A) El intervalo se vuelve más ancho debido al ruido.
+        \item B) El intervalo se vuelve más estrecho, aumentando la precisión.
+        \item C) El nivel de confianza disminuye automáticamente para compensar.
+        \item D) No tiene ningún efecto, ya que el valor crítico permanece constante.
+    \end{itemize}
+\end{enumerate}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \chapter{\texorpdfstring{EJERCICIOS PRUEBA $\chi$}{EJERCICIOS PRUEBA chi}}
+% \section*{Instrucciones}
+% Para cada uno de los siguientes ejercicios, realice la prueba de hipótesis completa:
+
+% \begin{enumerate}
+%     \item Plantee las hipótesis nula (\(H_0\)) y alternativa (\(H_1\)).
+%     \item Establezca un nivel de significancia de \(\alpha = 0.05\).
+%     \item Calcule las frecuencias esperadas y el estadístico de prueba
+%     \[
+%         \chi^2 \;=\; \sum_{i}\frac{(O_i - E_i)^2}{E_i}.
+%     \]
+%     \item Determine los grados de libertad y el valor crítico.
+%     \item Redacte su conclusión en el contexto del problema.
+% \end{enumerate}
+
+A continuación, se presentan los ejercicios:
+
+\includepdfmerge[pages=-]{IyM_Tarea_02_ejercicios} % de la tab
+
+% este es mi footnote:\footnote{Este es un pie de página!} \
+% con footnotemark\footnotemark puedo hacer un placeholder y no definirlo hasta despues y refernciarlo despues \footnotemark[\value{footnote}] 
+% \footnotetext{este es el footnotemark}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% un apendice es una sección que se añade al final del documento para incluir información adicional
+% \appendix
+% \include{apendix} % Incluye el archivo c
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% para incluir la bibliografía :
+% \newpage
+% \bibliographystyle{unsrt}  % unsorted = orden de citación
+% \bibliography{ref} % Incluye el archivo ref.bib
+
+\end{document}
