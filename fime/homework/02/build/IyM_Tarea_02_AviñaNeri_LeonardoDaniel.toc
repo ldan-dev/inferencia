@@ -1,0 +1,3 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {0.1}Preguntas iniciales}{2}{section.0.1}%
+\contentsline {section}{\numberline {0.2}Ejercicios}{3}{section.0.2}%
